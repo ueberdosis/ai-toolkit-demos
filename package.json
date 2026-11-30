@@ -15,7 +15,7 @@
   "dependencies": {
     "@ai-sdk/anthropic": "^4.0.25",
     "@ai-sdk/devtools": "^1.0.9",
-    "@ai-sdk/openai": "^4.0.25",
+    "@ai-sdk/openai": "^4.0.67",
     "@ai-sdk/react": "^4.0.47",
     "@floating-ui/react": "^0.27.20",
     "@hocuspocus/provider": "^3.4.4",
