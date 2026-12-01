@@ -50,6 +50,7 @@ const SUGGESTION_PREFIXES: Record<Suggestion["type"], string> = {
   delete: "-",
   replace: "↔",
   markChange: "◊",
+  attributeChange: "◊",
   sink: "⇥",
   lift: "⇤",
   split: "¶",
@@ -57,6 +58,17 @@ const SUGGESTION_PREFIXES: Record<Suggestion["type"], string> = {
 
 export function getSuggestionPreview(suggestion: Suggestion) {
   const prefix = SUGGESTION_PREFIXES[suggestion.type] ?? "~";
+
+  if (suggestion.type === "attributeChange") {
+    const changes = (suggestion.attributeChanges ?? [])
+      .map(
+        (change) =>
+          `${change.attributeName}: ${JSON.stringify(change.oldValue)} → ${JSON.stringify(change.newValue)}`,
+      )
+      .join(", ");
+
+    return `${prefix} ${changes || "attributes"} on "${suggestion.text}"`;
+  }
 
   if (
     suggestion.type === "markChange" &&
